@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17122e">
+<title>Make It Meme 😂</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E😂%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#17122e; --bg2:#201848; --card:#251d4f; --card2:#352a70; --line:#4a3d96;
+  --ink:#fff; --muted:#b0a8e0; --accent:#ffd23f; --accent-d:#b8901f; --pink:#ff4d8d; --green:#3ddc97; --blue:#4cc9f0; --red:#ff5d5d;
+  --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 600px at 20% -10%,#3a2a8a55,transparent),radial-gradient(900px 500px at 100% 0,#ff4d8d22,transparent),var(--bg);
+  background-attachment:fixed;min-height:100vh;min-height:100dvh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select{font-family:inherit;font-size:1rem;color:inherit}
+h1,h2,h3{margin:0}
+.muted{color:var(--muted)}.center{text-align:center}
+
+/* top bar */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;position:sticky;top:0;z-index:20;background:#17122ee6;backdrop-filter:blur(8px);border-bottom:2px solid #ffffff10}
+.logo{font-family:Anton,Impact,sans-serif;font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;cursor:default;user-select:none}
+.logo span{color:var(--accent);margin:0 .15em}
+.top-right{display:flex;gap:8px;align-items:center}
+.chip{background:var(--card2);border:0;border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip.static{cursor:default}
+.icon-btn{background:var(--card2);border:0;width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:1.1rem}
+.icon-btn:hover,.chip:hover{filter:brightness(1.15)}
+.offline{background:var(--red);color:#fff;text-align:center;padding:6px;font-weight:600;position:sticky;top:0;z-index:50}
+
+/* timer */
+.timerwrap{display:flex;align-items:center;gap:10px;padding:8px 16px;max-width:1200px;margin:0 auto}
+.timerbar{flex:1;height:14px;background:#ffffff18;border-radius:99px;overflow:hidden}
+.timerbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--accent));border-radius:99px;transition:width .12s linear}
+.timerwrap.low .timerbar i{background:linear-gradient(90deg,var(--red),var(--pink))}
+.timerwrap.low #timertxt{color:var(--red);animation:pulse .5s infinite alternate}
+#timertxt{font-weight:700;font-size:1.3rem;min-width:2.2ch;text-align:right}
+@keyframes pulse{to{transform:scale(1.2)}}
+
+main{max-width:1200px;margin:0 auto;padding:14px 16px 110px}
+.view{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}}
+
+/* cards / buttons / inputs */
+.card{background:var(--card);border-radius:var(--r);padding:18px;border:2px solid #ffffff0f;box-shadow:0 6px 0 #00000040}
+.lbl{font-size:.85rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{background:var(--accent);color:#1a1330;border:0;border-radius:14px;padding:12px 22px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 var(--accent-d);transition:transform .08s,box-shadow .08s,filter .15s;display:inline-flex;gap:8px;align-items:center;justify-content:center}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-d)}
+.btn.big{width:100%;padding:15px;font-size:1.15rem}
+.btn.secondary{background:var(--card2);color:#fff;box-shadow:0 4px 0 #1b1450}
+.btn.secondary:active{box-shadow:0 1px 0 #1b1450}
+.btn.danger{background:var(--red);box-shadow:0 4px 0 #a33}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #1f9a69}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+.btn.small{padding:8px 14px;font-size:.9rem;border-radius:12px;box-shadow:0 3px 0 var(--accent-d)}
+.btn.secondary.small{box-shadow:0 3px 0 #1b1450}
+input[type=text],input:not([type]),select{width:100%;background:#120d2b;border:2px solid var(--line);border-radius:12px;padding:11px 14px;outline:none}
+input:focus,select:focus{border-color:var(--accent)}
+select{appearance:auto}
+
+/* home */
+.hero{text-align:center;padding:26px 0 18px}
+.title{font-family:Anton,Impact,sans-serif;font-size:clamp(2.6rem,9vw,5rem);line-height:1;text-transform:uppercase;font-weight:400;letter-spacing:.03em;
+  -webkit-text-stroke:.04em #000;paint-order:stroke fill;text-shadow:0 .06em 0 #000}
+.title .hl{color:var(--accent);display:inline-block;transform:rotate(-6deg)}
+.tag{color:var(--muted);font-size:1.15rem;margin:10px 0 0}
+.home-card{max-width:480px;margin:0 auto}
+.avatars{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.avatars button{aspect-ratio:1;border:2px solid transparent;background:#120d2b;border-radius:12px;font-size:1.4rem;cursor:pointer;padding:0}
+.avatars button.on{border-color:var(--accent);background:var(--card2);transform:scale(1.08)}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);margin:18px 0 12px;font-size:.9rem}
+.or:before,.or:after{content:"";flex:1;height:2px;background:#ffffff14}
+.join-row{display:flex;gap:10px}
+#in-code{text-align:center;font-weight:700;letter-spacing:.35em;text-transform:uppercase;font-size:1.3rem}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:640px;margin:26px auto 0}
+.how div{background:#ffffff0c;border-radius:16px;padding:14px 8px;text-align:center;font-size:.92rem;color:var(--muted)}
+.how b{display:block;font-size:1.8rem;margin-bottom:2px}
+
+/* lobby */
+.lobby-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.room-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:6px}
+.bigcode{font-family:Anton,Impact,sans-serif;font-size:3.4rem;letter-spacing:.18em;line-height:1;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-shadow:0 4px 0 #0006}
+.bigcode:hover{filter:brightness(1.15)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.pcard{background:var(--card2);border-radius:16px;padding:12px 6px;text-align:center;position:relative;animation:pop .3s}
+.pcard.off{opacity:.45}
+.pcard.me{outline:3px solid var(--accent)}
+.av{font-size:2rem;line-height:1.1}
+.av.big{font-size:2.6rem}
+.pname{font-weight:600;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+.crown{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:1.3rem}
+.kick{position:absolute;top:4px;right:4px;border:0;background:#0004;color:#fff;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:.7rem;line-height:1}
+.kick:hover{background:var(--red)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{display:flex;align-items:center;gap:10px;background:#120d2b;border:2px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:left}
+.mode:disabled{cursor:default;opacity:.8}
+.mode.sel{border-color:var(--accent);background:var(--card2);box-shadow:0 0 0 3px #ffd23f33}
+.mode .me{font-size:1.7rem}
+.mode b{display:block;font-size:.98rem}.mode small{color:var(--muted)}
+.desc{background:#ffffff0c;border-radius:12px;padding:10px 14px;color:#e6e1ff;margin:12px 0}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.check{display:flex;gap:8px;align-items:center;grid-column:1/-1;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+
+/* shared phase header */
+.phase-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:4px 0 12px;flex-wrap:wrap}
+.phase-head h2{font-size:1.7rem;margin:4px 0 2px}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:var(--pink);color:#fff;border-radius:12px;padding:6px 12px;font-weight:600;box-shadow:0 3px 0 #a02;animation:pop .35s}
+.badge.hint{background:var(--blue);color:#06303d;box-shadow:0 3px 0 #1a7b97}
+.status{display:flex;gap:6px;flex-wrap:wrap}
+.st{background:#ffffff10;border-radius:999px;padding:3px 10px 3px 6px;font-size:.85rem;display:inline-flex;gap:5px;align-items:center}
+.st.ok{background:#3ddc9733}
+.st.off{opacity:.45}
+
+/* draw */
+.draw-layout{display:grid;grid-template-columns:auto minmax(0,1fr) 250px;grid-template-areas:"tools canvas side";gap:14px;align-items:start}
+.tools{grid-area:tools;display:grid;grid-template-columns:repeat(2,52px);gap:8px;background:var(--card);padding:10px;border-radius:var(--r)}
+.tool-btn{width:52px;height:52px;border-radius:14px;border:0;background:var(--card2);font-size:1.5rem;cursor:pointer;color:#fff;padding:0}
+.tool-btn:hover{filter:brightness(1.2)}
+.tool-btn.on{background:var(--accent);box-shadow:0 0 0 3px #ffd23f55}
+.tool-btn[disabled]{opacity:.3;cursor:not-allowed}
+.canvas-col{grid-area:canvas;min-width:0}
+.canvas-wrap{position:relative;width:min(100%,calc((100vh - 230px)*1.3333));width:min(100%,calc((100dvh - 230px)*1.3333));min-width:300px;margin:0 auto;border-radius:14px;overflow:hidden;box-shadow:0 6px 0 #0006,0 0 0 4px #fff2}
+#cv{display:block;width:100%;height:auto;aspect-ratio:4/3;background:#fff;touch-action:none;cursor:crosshair}
+.overlay{position:absolute;inset:0;background:#17122ed9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;backdrop-filter:blur(3px)}
+.overlay h3{font-size:1.6rem;margin-bottom:8px}
+.side{grid-area:side;display:flex;flex-direction:column;gap:12px}
+.side .card{padding:14px}
+.palette{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.palette button{aspect-ratio:1;border-radius:8px;border:2px solid #0006;cursor:pointer;padding:0}
+.palette button.on{outline:3px solid var(--accent);outline-offset:1px;transform:scale(1.1)}
+.palette.locked{opacity:.35;pointer-events:none}
+.colorpick{display:flex;gap:8px;align-items:center;margin-top:8px}
+.colorpick input{width:44px;height:34px;padding:0;border:0;background:none;cursor:pointer}
+.sizerow{display:flex;align-items:center;gap:10px}
+.sizerow input[type=range]{flex:1;accent-color:var(--accent);padding:0}
+.sizedot{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px}
+.sizedot i{display:block;border-radius:50%;background:#000;max-width:40px;max-height:40px}
+.draw-source .meme{max-width:100%}
+.kbd{font-size:.78rem;color:var(--muted)}
+
+/* meme render */
+.meme{position:relative;container-type:inline-size;aspect-ratio:4/3;background:#fff;border-radius:10px;overflow:hidden;width:100%;box-shadow:0 6px 0 #0005}
+.meme img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.meme .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#ddd;color:#555;font-weight:600}
+.mt{position:absolute;left:2.5%;right:2.5%;text-align:center;font-family:Anton,Impact,'Arial Black',sans-serif;font-size:28px;font-size:9.5cqw;line-height:1.08;letter-spacing:.02em;text-transform:uppercase;color:#fff;-webkit-text-stroke:1cqw #000;paint-order:stroke fill;word-break:break-word;pointer-events:none}
+.mt.top{top:2cqw}.mt.bottom{bottom:2cqw}
+.mt.s2{font-size:7.2cqw;-webkit-text-stroke-width:.8cqw}.mt.s3{font-size:5.2cqw;-webkit-text-stroke-width:.6cqw}
+.mt.popin{animation:memepop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes memepop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+
+/* caption */
+.cap-blocks{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));max-width:1000px;margin:0 auto}
+.cap-block{background:var(--card);border-radius:var(--r);padding:14px}
+.cap-block .meme{margin-bottom:12px}
+.cap-block input{margin-bottom:8px;text-transform:uppercase;font-weight:600}
+.cap-block input:disabled{opacity:.4}
+.cap-actions{max-width:420px;margin:16px auto 0}
+.doneBox{text-align:center;margin:16px auto;max-width:520px}
+.doneBox h3{font-size:1.5rem}
+.cap-block.locked input{opacity:.5;pointer-events:none}
+
+/* reveal */
+.rv-head{text-align:center;margin-bottom:10px}
+.rv-head h2{font-size:1.6rem}
+.rv-stage{max-width:min(780px,calc((100vh - 410px)*1.3333));max-width:min(780px,calc((100dvh - 410px)*1.3333));min-width:min(100%,300px);margin:0 auto}
+.credits{text-align:center;margin:14px 0 6px;font-size:1.1rem}
+.credits b{color:var(--accent)}
+.rv-actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:10px}
+.laugh{font-size:1.2rem;padding:12px 26px}
+.laugh.on{background:var(--green);box-shadow:0 4px 0 #1f9a69}
+.laughers{display:flex;gap:4px;font-size:1.4rem;min-height:1.8rem;flex-wrap:wrap;justify-content:center}
+.prog{display:flex;gap:5px;justify-content:center;margin-top:8px}
+.prog i{width:26px;height:6px;border-radius:9px;background:#ffffff22}
+.prog i.done{background:var(--accent)}.prog i.cur{background:var(--pink)}
+
+/* vote */
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1000px;margin:0 auto}
+.opt{background:var(--card);border-radius:var(--r);padding:14px;border:3px solid transparent;cursor:pointer;text-align:center;transition:transform .12s}
+.opt:hover:not(.static){transform:translateY(-3px)}
+.opt.static{cursor:default}
+.opt.mine{border-color:var(--accent);background:var(--card2)}
+.opt.win{border-color:var(--green);box-shadow:0 0 0 4px #3ddc9744}
+.opt .meme{margin-bottom:10px}
+.opt .who{min-height:3.2rem;font-weight:600}
+.votebig{font-family:Anton,Impact,sans-serif;font-size:2.2rem;color:var(--accent)}
+
+/* results */
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin:18px 0}
+.pod{text-align:center;width:min(30%,150px)}
+.pod .av{font-size:2.6rem}
+.pod .bar{background:linear-gradient(var(--card2),var(--card));border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-family:Anton,sans-serif;font-size:2rem;margin-top:6px}
+.pod.p1 .bar{height:130px;background:linear-gradient(#ffd23f,#b8901f);color:#1a1330}
+.pod.p2 .bar{height:95px;background:linear-gradient(#d5dbe6,#8d97aa);color:#1a1330}
+.pod.p3 .bar{height:70px;background:linear-gradient(#e7a773,#a3622f);color:#1a1330}
+.pod .pts{font-weight:700;color:var(--accent)}
+.rank{max-width:520px;margin:0 auto 22px;display:grid;gap:6px}
+.rank div{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:8px 14px}
+.rank div span:nth-child(3){flex:1;font-weight:600}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.gitem{background:var(--card);border-radius:var(--r);padding:12px;position:relative}
+.gitem .meme{margin-bottom:10px}
+.gmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.medal{position:absolute;top:-10px;left:-6px;font-size:2rem;z-index:2;filter:drop-shadow(0 3px 0 #0006)}
+.res-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+h3.sec{margin:26px 0 12px;font-size:1.4rem;text-align:center}
+
+/* reactions bar / fx / toast */
+#reactbar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#251d4fee;border:2px solid #ffffff18;border-radius:999px;padding:6px 10px;display:flex;gap:4px;z-index:30;backdrop-filter:blur(6px);box-shadow:0 6px 20px #0008}
+#reactbar button{background:none;border:0;font-size:1.7rem;cursor:pointer;border-radius:50%;width:46px;height:46px;transition:transform .1s}
+#reactbar button:hover{transform:scale(1.25)}#reactbar button:active{transform:scale(.9)}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:40}
+.fl{position:absolute;bottom:60px;display:flex;flex-direction:column;align-items:center;animation:floatUp 2.6s ease-out forwards}
+.fl span{font-size:2.8rem}.fl small{background:#000a;border-radius:9px;padding:1px 7px;font-size:.72rem}
+@keyframes floatUp{to{transform:translateY(-75vh) scale(1.3);opacity:0}}
+#toasts{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,420px)}
+.toast{background:#fff;color:#1a1330;padding:11px 16px;border-radius:14px;font-weight:600;box-shadow:0 8px 24px #0009;animation:fadeIn .2s;text-align:center}
+.toast.err{background:var(--red);color:#fff}
+
+/* responsive */
+@media (max-width:900px){
+  .lobby-grid{grid-template-columns:1fr}
+  .draw-layout{grid-template-columns:1fr;grid-template-areas:"canvas" "tools" "side"}
+  .tools{grid-template-columns:repeat(auto-fit,minmax(46px,1fr));padding:8px;gap:6px}
+  .tool-btn{width:100%;height:46px;font-size:1.3rem}
+  .canvas-wrap{width:100%}
+  .vote-grid{grid-template-columns:1fr}
+  .bigcode{font-size:2.8rem}
+  .modes{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  main{padding:10px 10px 100px}
+  .avatars{grid-template-columns:repeat(6,1fr)}
+  .phase-head h2{font-size:1.35rem}
+}
+</style>
+</head>
+<body>
+<div id="offline" class="offline" hidden>🔌 Reconectando…</div>
+<header class="topbar">
+  <div class="logo">Make<span>it</span>Meme</div>
+  <div class="top-right">
+    <button id="btn-room" class="chip" hidden title="Copiar código da sala">🔑 <b id="top-code">----</b></button>
+    <button id="btn-sound" class="icon-btn" title="Som">🔊</button>
+    <button id="btn-leave" class="icon-btn" title="Sair da sala" hidden>🚪</button>
+  </div>
+</header>
+<div id="timerwrap" class="timerwrap" hidden><div class="timerbar"><i id="timerfill"></i></div><span id="timertxt">0</span></div>
+
+<main>
+  <!-- HOME -->
+  <section id="v-home" class="view">
+    <div class="hero">
+      <h1 class="title">Make <span class="hl">it</span> meme!</h1>
+      <p class="tag">Desenhe. Legende. Ria dos seus amigos.</p>
+    </div>
+    <div class="card home-card">
+      <div class="lbl">Seu apelido</div>
+      <input id="in-name" maxlength="14" placeholder="Ex.: Memeiro123" autocomplete="off">
+      <div class="lbl">Escolha seu avatar</div>
+      <div id="avatars" class="avatars"></div>
+      <div style="height:16px"></div>
+      <button id="btn-create" class="btn big">✨ Criar sala</button>
+      <div class="or"><span>ou entre com o código de um amigo</span></div>
+      <div class="join-row">
+        <input id="in-code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false">
+        <button id="btn-join" class="btn secondary">Entrar</button>
+      </div>
+    </div>
+    <div class="how">
+      <div><b>🎨</b>Desenhe a base de um meme</div>
+      <div><b>✍️</b>Legende o meme de outra pessoa</div>
+      <div><b>😂</b>Revele, vote e ria</div>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="v-lobby" class="view" hidden>
+    <div class="lobby-grid">
+      <div class="card">
+        <div class="room-head">
+          <div><div class="lbl">Código da sala</div><button id="lb-code" class="bigcode" title="Clique para copiar">----</button></div>
+          <button id="lb-share" class="btn secondary">🔗 Convidar</button>
+        </div>
+        <div class="lbl">Jogadores <span id="lb-count"></span></div>
+        <div id="lb-players" class="pgrid"></div>
+      </div>
+      <div class="card">
+        <div class="lbl">Modo de jogo</div>
+        <div id="lb-modes" class="modes"></div>
+        <p id="lb-desc" class="desc"></p>
+        <div class="settings">
+          <div><div class="lbl">⏱️ Tempo de desenho</div><select id="set-draw"></select></div>
+          <div><div class="lbl">⏱️ Tempo de legenda</div><select id="set-cap"></select></div>
+          <label class="check"><input type="checkbox" id="set-hints"> 💡 Sugestões de tema para o desenho</label>
+        </div>
+        <button id="lb-start" class="btn big green">Começar jogo!</button>
+        <p id="lb-hint" class="muted center"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESENHO -->
+  <section id="v-draw" class="view" hidden>
+    <div class="phase-head">
+      <div><span class="chip static" id="draw-step"></span><h2 id="draw-title"></h2><p id="draw-sub" class="muted" style="margin:0"></p></div>
+      <div class="badges" id="draw-badges"></div>
+    </div>
+    <div class="draw-layout">
+      <aside class="tools" id="tools">
+        <button class="tool-btn on" data-tool="pen" title="Lápis (B)">✏️</button>
+        <button class="tool-btn" data-tool="eraser" title="Borracha (E)">🧽</button>
+        <button class="tool-btn" data-tool="fill" title="Balde de tinta (G)">🪣</button>
+        <button class="tool-btn" data-tool="line" title="Linha (L)">📏</button>
+        <button class="tool-btn" data-tool="rect" title="Retângulo (R)">⬜</button>
+        <button class="tool-btn" data-tool="ellipse" title="Elipse (O)">⭕</button>
+        <button class="tool-btn" id="t-undo" title="Desfazer (Ctrl+Z)">↩️</button>
+        <button class="tool-btn" id="t-clear" title="Limpar tudo">🗑️</button>
+      </aside>
+      <div class="canvas-col">
+        <div class="canvas-wrap">
+          <canvas id="cv" width="800" height="600"></canvas>
+          <div id="draw-done" class="overlay" hidden><div><h3>✅ Desenho enviado!</h3><p class="muted">Aguardando os outros jogadores…</p></div></div>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="card draw-source" id="draw-source" hidden><div class="lbl">Meme para reagir</div><div id="draw-source-meme"></div></div>
+        <div class="card">
+          <div class="lbl">Cores</div>
+          <div class="palette" id="palette"></div>
+          <div class="colorpick"><input type="color" id="in-color" value="#000000"><span class="muted">cor personalizada</span></div>
+          <div class="lbl">Tamanho</div>
+          <div class="sizerow"><input type="range" id="in-size" min="2" max="60" value="6"><div class="sizedot"><i id="sizedot"></i></div></div>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="in-fillshape"> Formas preenchidas</label>
+        </div>
+        <button id="draw-submit" class="btn big green">Enviar desenho ✅</button>
+        <div class="status" id="draw-status"></div>
+        <div class="kbd">Atalhos: B lápis · E borracha · G balde · L linha · R retângulo · O elipse · [ ] tamanho · Ctrl+Z desfaz</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LEGENDA -->
+  <section id="v-caption" class="view" hidden>
+    <div class="phase-head">
+      <div><span class="chip static" id="cap-step"></span><h2 id="cap-title"></h2><p id="cap-sub" class="muted" style="margin:0"></p></div>
+      <div class="badges" id="cap-badges"></div>
+    </div>
+    <div id="cap-blocks" class="cap-blocks"></div>
+    <div class="cap-actions" id="cap-actions"><button id="cap-submit" class="btn big green">Enviar legenda ✅</button></div>
+    <div id="cap-done" class="doneBox" hidden><h3>✅ Legenda enviada!</h3><p class="muted">Aguardando os outros jogadores…</p></div>
+    <div class="status" id="cap-status" style="justify-content:center;margin-top:12px"></div>
+  </section>
+
+  <!-- REVELAÇÃO -->
+  <section id="v-reveal" class="view" hidden>
+    <div class="rv-head"><span class="chip static" id="rv-prog"></span><h2 id="rv-title"></h2><div class="prog" id="rv-bars"></div></div>
+    <div class="rv-stage"><div id="rv-meme"></div></div>
+    <div class="credits" id="rv-credits"></div>
+    <div class="rv-actions">
+      <div class="laughers" id="rv-laughers"></div>
+      <button id="rv-laugh" class="btn laugh">😂 Engraçado! <span id="rv-count"></span></button>
+      <button id="rv-next" class="btn"></button>
+      <div id="rv-wait" class="muted"></div>
+      <button id="rv-skip" class="btn secondary small">Pular para o resultado ⏭️</button>
+    </div>
+  </section>
+
+  <!-- VOTAÇÃO (duelo) -->
+  <section id="v-vote" class="view" hidden>
+    <div class="rv-head"><span class="chip static" id="vt-prog"></span><h2 id="vt-title"></h2><p id="vt-sub" class="muted" style="margin:4px 0 0"></p></div>
+    <div class="vote-grid" id="vt-grid"></div>
+    <div class="status" id="vt-status" style="justify-content:center;margin-top:16px"></div>
+  </section>
+
+  <!-- RESULTADOS -->
+  <section id="v-results" class="view" hidden>
+    <h2 class="center" style="font-size:2rem">🏆 Fim de jogo!</h2>
+    <div class="podium" id="podium"></div>
+    <div class="rank" id="rank"></div>
+    <div class="res-actions" id="res-actions"></div>
+    <h3 class="sec">🖼️ Galeria de memes</h3>
+    <div class="gallery" id="gallery"></div>
+  </section>
+</main>
+
+<div id="reactbar" hidden></div>
+<div id="fx"></div>
+<div id="toasts"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v === true) e.setAttribute(k, '');
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} }
+};
+const AVATARS = ['😀','😎','🤠','🥳','🤡','👻','🤖','👽','🐸','🐵','🐱','🐶','🦊','🐼','🐧','🦄','🐙','🦖','🍕','🌮','🔥','💀','🧠','👑'];
+const REACTIONS = ['😂','💀','🔥','👏','🤡','😭'];
+const COLORS = ['#000000','#555555','#9e9e9e','#ffffff','#e53935','#ff7043','#fb8c00','#fdd835','#c0ca33','#43a047','#00897b','#00acc1','#1e88e5','#3949ab','#8e24aa','#d81b60','#6d4c41','#ffccbc','#ffe0b2','#fff9c4','#c8e6c9','#b3e5fc','#d1c4e9','#f8bbd0'];
+
+let S = null, es = null, session = LS.get('mim_session', null), offset = 0;
+let viewKey = '', sound = LS.get('mim_sound', true), myAvatar = LS.get('mim_avatar', null) || AVATARS[Math.floor(Math.random() * AVATARS.length)];
+let submitting = false, autoKey = null, capState = null;
+
+/* ---------- util ---------- */
+const nowS = () => Date.now() + offset;
+const nm = (id) => { const p = S && S.players.find((x) => x.id === id); return p ? p.name : '???'; };
+const avOf = (id) => { const p = S && S.players.find((x) => x.id === id); return p ? p.avatar : '❔'; };
+const isHost = () => S && S.hostId === S.you;
+function toast(msg, err) {
+  const t = h('div', { class: 'toast' + (err ? ' err' : ''), text: msg });
+  $('#toasts').append(t); setTimeout(() => t.remove(), 3200);
+}
+const toastErr = (e) => toast(e.message || String(e), true);
+let actx;
+function beep(f = 880, d = 0.09) {
+  if (!sound) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.frequency.value = f; g.gain.value = 0.05; o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + d);
+  } catch {}
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  try { const ta = h('textarea', { style: 'position:fixed;opacity:0' }); ta.value = t; document.body.append(ta); ta.select(); document.execCommand('copy'); ta.remove(); return true; } catch { return false; }
+}
+async function post(path, body) {
+  let r;
+  try { r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch { throw new Error('Sem conexão com o servidor.'); }
+  let j = {}; try { j = await r.json(); } catch {}
+  if (!r.ok) throw new Error(j.error || 'Erro inesperado.');
+  return j;
+}
+const act = (type, extra = {}) => post('/api/action', { room: session.code, token: session.token, type, ...extra });
+
+/* ---------- meme (texto sobre imagem) ---------- */
+function memeEl() {
+  return h('div', { class: 'meme' }, h('img', { alt: '', draggable: 'false', hidden: true }), h('div', { class: 'ph', hidden: true, text: '🫥 Sem desenho' }), h('div', { class: 'mt top', hidden: true }), h('div', { class: 'mt bottom', hidden: true }));
+}
+function setText(e, t, pop) {
+  t = (t || '').trim();
+  e.textContent = t; e.hidden = !t;
+  e.classList.remove('s2', 's3');
+  if (t.length > 46) e.classList.add('s3'); else if (t.length > 26) e.classList.add('s2');
+  if (pop && t) { e.classList.remove('popin'); void e.offsetWidth; e.classList.add('popin'); }
+}
+function setMeme(root, m, pop) {
+  const img = $('img', root), ph = $('.ph', root);
+  if (m.img) { if (img.getAttribute('src') !== m.img) img.src = m.img; img.hidden = false; ph.hidden = true; }
+  else { img.hidden = true; ph.hidden = false; }
+  setText($('.top', root), m.top, pop); setText($('.bottom', root), m.bottom, pop);
+}
+const memeWith = (m, pop) => { const e = memeEl(); setMeme(e, m, pop); return e; };
+
+function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+function wrapLines(ctx, text, maxW) {
+  const words = text.split(' '), lines = []; let cur = '';
+  for (const w of words) {
+    const t = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function drawMemeText(ctx, text, W, H, bottom) {
+  text = text.toUpperCase();
+  let size = 76, lines;
+  for (; size >= 26; size -= 4) {
+    ctx.font = `${size}px Anton, Impact, "Arial Black", sans-serif`;
+    lines = wrapLines(ctx, text, W * 0.94);
+    if (lines.length <= 2) break;
+  }
+  const lh = size * 1.08;
+  let y = bottom ? H - 16 - lines.length * lh : 16;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size * 0.16; ctx.strokeStyle = '#000'; ctx.fillStyle = '#fff';
+  for (const l of lines) { ctx.strokeText(l, W / 2, y); ctx.fillText(l, W / 2, y); y += lh; }
+}
+async function downloadMeme(m) {
+  try {
+    try { await document.fonts.load('76px Anton'); } catch {}
+    const img = await loadImg(m.img);
+    const c = h('canvas', { width: 800, height: 600 }), ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, 800, 600);
+    if (m.top) drawMemeText(ctx, m.top, 800, 600, false);
+    if (m.bottom) drawMemeText(ctx, m.bottom, 800, 600, true);
+    c.toBlob((b) => {
+      const a = h('a', { href: URL.createObjectURL(b), download: 'meme.png' });
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    }, 'image/png');
+  } catch { toast('Não consegui baixar esse meme 😢', true); }
+}
+
+/* ---------- views / conexão ---------- */
+function showView(name) {
+  for (const v of $$('.view')) v.hidden = v.id !== 'v-' + name;
+  const rb = $('#reactbar');
+  rb.hidden = !['reveal', 'vote', 'results'].includes(name);
+}
+function setView(name) { if (window.__view !== name) { window.__view = name; window.scrollTo(0, 0); } showView(name); }
+function banner(on) { $('#offline').hidden = !on; }
+
+function connect() {
+  if (es) es.close();
+  es = new EventSource(`/api/events?room=${encodeURIComponent(session.code)}&token=${encodeURIComponent(session.token)}`);
+  es.addEventListener('state', (e) => { S = JSON.parse(e.data); offset = S.now - Date.now(); banner(false); render(); });
+  es.addEventListener('reaction', (e) => floatReaction(JSON.parse(e.data)));
+  es.addEventListener('kicked', (e) => {
+    const r = JSON.parse(e.data).reason;
+    leaveLocal(r === 'kicked' ? 'Você foi removido da sala.' : r === 'timeout' ? 'Você foi desconectado da sala.' : '');
+  });
+  es.onopen = () => banner(false);
+  es.onerror = () => {
+    if (!es) return;
+    if (es.readyState === EventSource.CLOSED) leaveLocal('Sala não encontrada ou encerrada.');
+    else banner(true);
+  };
+}
+function leaveLocal(msg) {
+  if (es) { es.close(); es = null; }
+  session = null; S = null; viewKey = ''; LS.del('mim_session'); banner(false);
+  setTimer(0, false);
+  $('#btn-room').hidden = true; $('#btn-leave').hidden = true;
+  setView('home'); history.replaceState(null, '', location.pathname);
+  if (msg) toast(msg);
+}
+function startSession(j) {
+  session = { code: j.code, token: j.token }; LS.set('mim_session', session);
+  viewKey = ''; connect();
+}
+function profile() {
+  const name = $('#in-name').value.trim();
+  if (!name) { toast('Digite um apelido primeiro 😉', true); $('#in-name').focus(); return null; }
+  LS.set('mim_name', name); LS.set('mim_avatar', myAvatar);
+  return { name, avatar: myAvatar };
+}
+async function doCreate() {
+  const p = profile(); if (!p) return;
+  try { startSession(await post('/api/create', p)); } catch (e) { toastErr(e); }
+}
+async function doJoin() {
+  const p = profile(); if (!p) return;
+  const code = $('#in-code').value.trim().toUpperCase();
+  if (code.length !== 4) { toast('O código tem 4 letras.', true); $('#in-code').focus(); return; }
+  try { startSession(await post('/api/join', { ...p, code })); } catch (e) { toastErr(e); }
+}
+
+/* ---------- timer ---------- */
+const timer = { deadline: 0, total: 1, active: false, last: -1 };
+function setTimer(deadline, active) {
+  timer.active = active && !!deadline;
+  $('#timerwrap').hidden = !timer.active;
+  if (!timer.active) return;
+  if (timer.deadline !== deadline) { timer.deadline = deadline; timer.total = Math.max(1000, deadline - nowS()); timer.last = -1; }
+  tick();
+}
+function tick() {
+  if (!timer.active || !S) return;
+  const left = Math.max(0, timer.deadline - nowS()), secs = Math.ceil(left / 1000);
+  $('#timerfill').style.width = (left / timer.total * 100) + '%';
+  $('#timertxt').textContent = secs;
+  $('#timerwrap').classList.toggle('low', secs <= 5);
+  if (secs !== timer.last) { timer.last = secs; if (secs <= 5 && secs > 0 && (S.phase === 'draw' || S.phase === 'caption')) beep(secs === 1 ? 1200 : 800); }
+  if (left <= 0) onTimeUp();
+}
+setInterval(tick, 100);
+function onTimeUp() {
+  if (!S || !S.task || S.task.submitted) return;
+  const key = S.phase + ':' + S.step;
+  if (autoKey === key) return;
+  autoKey = key;
+  if (S.phase === 'draw') submitDraw(true); else if (S.phase === 'caption') submitCaption(true);
+}
+
+/* ---------- render ---------- */
+function renderStatus(box) {
+  box.replaceChildren(...S.players.map((p) => h('span', { class: 'st' + (p.done ? ' ok' : '') + (p.connected ? '' : ' off') }, p.avatar, p.name, p.done ? '✅' : (p.connected ? '⏳' : '🔌'))));
+}
+function render() {
+  if (!S) return setView('home');
+  $('#btn-room').hidden = false; $('#top-code').textContent = S.code; $('#btn-leave').hidden = false;
+  if (!['draw', 'caption', 'vote'].includes(S.phase)) setTimer(0, false);
+  if (S.phase !== 'reveal') lastRevealKey = '';
+  switch (S.phase) {
+    case 'lobby': return renderLobby();
+    case 'draw': return renderDraw();
+    case 'caption': return renderCaption();
+    case 'reveal': return renderReveal();
+    case 'vote': return renderVote();
+    case 'results': return renderResults();
+  }
+}
+
+function renderLobby() {
+  setView('lobby'); viewKey = 'lobby';
+  const host = isHost(), me = S.you;
+  $('#lb-code').textContent = S.code;
+  $('#lb-count').textContent = `(${S.players.length}/${S.maxPlayers})`;
+  $('#lb-players').replaceChildren(...S.players.map((p) => h('div', { class: 'pcard' + (p.connected ? '' : ' off') + (p.id === me ? ' me' : '') },
+    p.id === S.hostId ? h('span', { class: 'crown', text: '👑' }) : null,
+    host && p.id !== me ? h('button', { class: 'kick', title: 'Remover', onclick: () => act('kick', { target: p.id }).catch(toastErr) }, '✕') : null,
+    h('div', { class: 'av big', text: p.avatar }), h('div', { class: 'pname', text: p.name }))));
+  $('#lb-modes').replaceChildren(...S.modes.map((m) => h('button', { class: 'mode' + (m.id === S.mode.id ? ' sel' : ''), disabled: !host, onclick: () => act('config', { mode: m.id }).catch(toastErr) },
+    h('span', { class: 'me', text: m.emoji }), h('span', null, h('b', { text: m.name }), h('small', { text: `${m.min}+ jogadores` })))));
+  $('#lb-desc').textContent = S.mode.desc;
+  const fillSel = (sel, opts, val) => {
+    if (!sel.options.length) for (const [v, t] of opts) sel.append(h('option', { value: v, text: t }));
+    if (![...sel.options].some((o) => +o.value === val)) sel.append(h('option', { value: val, text: val + ' segundos' }));
+    if (+sel.value !== val) sel.value = String(val);
+    sel.disabled = !host;
+  };
+  fillSel($('#set-draw'), [[20, '20 segundos'], [30, '30 segundos'], [45, '45 segundos'], [60, '60 segundos'], [90, '90 segundos'], [120, '2 minutos'], [180, '3 minutos']], S.settings.drawTime);
+  fillSel($('#set-cap'), [[15, '15 segundos'], [20, '20 segundos'], [30, '30 segundos'], [40, '40 segundos'], [60, '60 segundos'], [90, '90 segundos']], S.settings.captionTime);
+  $('#set-hints').checked = S.settings.hints; $('#set-hints').disabled = !host;
+  const conn = S.players.filter((p) => p.connected).length, need = S.mode.min;
+  const btn = $('#lb-start');
+  btn.hidden = !host;
+  btn.disabled = conn < need;
+  btn.textContent = conn < need ? `Faltam ${need - conn} jogador(es)…` : '🚀 Começar jogo!';
+  $('#lb-hint').textContent = host ? 'Compartilhe o código ou o link com seus amigos.' : '⏳ Aguardando o anfitrião iniciar o jogo…';
+}
+
+/* ---------- Pintura ---------- */
+const painter = (() => {
+  const W = 800, H = 600, cv = $('#cv'), ctx = cv.getContext('2d', { willReadFrequently: true });
+  const st = { tool: 'pen', color: '#000000', size: 6, fillShape: false, locked: false, jitter: false, noUndo: false, lockColor: false, lockSize: false };
+  let undo = [], drawing = false, pts = [], start = null, base = null, pid = null, lastPos = null;
+
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+  const jit = (p) => st.jitter ? { x: p.x + (Math.random() - .5) * 14, y: p.y + (Math.random() - .5) * 14 } : p;
+  const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+  const strokeColor = () => st.tool === 'eraser' ? '#ffffff' : st.color;
+  function pushUndo() { undo.push(ctx.getImageData(0, 0, W, H)); if (undo.length > 15) undo.shift(); }
+  function reset() {
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); undo = []; drawing = false;
+    st.tool = 'pen'; st.color = '#000000'; st.size = 6; st.fillShape = false; st.locked = false;
+    st.jitter = false; st.noUndo = false; st.lockColor = false; st.lockSize = false;
+    $('#in-fillshape').checked = false; syncUI();
+  }
+  function doUndo() { if (st.noUndo || st.locked || !undo.length) return; ctx.putImageData(undo.pop(), 0, 0); }
+  function clear() { if (st.noUndo || st.locked) return; pushUndo(); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); }
+  function dot(p) { ctx.fillStyle = strokeColor(); ctx.beginPath(); ctx.arc(p.x, p.y, st.size / 2, 0, Math.PI * 2); ctx.fill(); }
+  function setupStroke() { ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = st.size; ctx.strokeStyle = strokeColor(); }
+  function strokeTo(p) {
+    pts.push(p); const n = pts.length; setupStroke(); ctx.beginPath();
+    if (n === 2) { const m = mid(pts[0], pts[1]); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(m.x, m.y); ctx.stroke(); }
+    else if (n >= 3) {
+      const a = pts[n - 3], b = pts[n - 2], c = pts[n - 1], m1 = mid(a, b), m2 = mid(b, c);
+      ctx.moveTo(m1.x, m1.y); ctx.quadraticCurveTo(b.x, b.y, m2.x, m2.y); ctx.stroke();
+    }
+  }
+  function finishStroke() {
+    const n = pts.length; if (n < 2) return;
+    const m = mid(pts[n - 2], pts[n - 1]); setupStroke(); ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(pts[n - 1].x, pts[n - 1].y); ctx.stroke();
+  }
+  function shape(a, b) {
+    ctx.lineWidth = st.size; ctx.strokeStyle = st.color; ctx.fillStyle = st.color; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+    if (st.tool === 'line') { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+    else if (st.tool === 'rect') {
+      const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y), w = Math.abs(b.x - a.x), hh = Math.abs(b.y - a.y);
+      if (st.fillShape) ctx.fillRect(x, y, w, hh); else ctx.strokeRect(x, y, w, hh);
+    } else {
+      ctx.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2, Math.max(Math.abs(b.x - a.x) / 2, .5), Math.max(Math.abs(b.y - a.y) / 2, .5), 0, 0, Math.PI * 2);
+      if (st.fillShape) ctx.fill(); else ctx.stroke();
+    }
+  }
+  function hexRgb(hex) { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function floodFill(sx, sy, hex) {
+    sx = Math.floor(sx); sy = Math.floor(sy);
+    if (sx < 0 || sy < 0 || sx >= W || sy >= H) return;
+    const img = ctx.getImageData(0, 0, W, H), d = img.data, i0 = (sy * W + sx) * 4;
+    const tr = d[i0], tg = d[i0 + 1], tb = d[i0 + 2], [fr, fg, fb] = hexRgb(hex);
+    if (Math.abs(tr - fr) + Math.abs(tg - fg) + Math.abs(tb - fb) < 6) return;
+    const vis = new Uint8Array(W * H), tol = 60;
+    const match = (i) => { const j = i * 4; return Math.abs(d[j] - tr) + Math.abs(d[j + 1] - tg) + Math.abs(d[j + 2] - tb) <= tol; };
+    const stack = [sx, sy];
+    while (stack.length) {
+      let y = stack.pop(), x = stack.pop(), i = y * W + x;
+      while (x >= 0 && !vis[i] && match(i)) { x--; i--; }
+      x++; i++;
+      let up = false, down = false;
+      while (x < W && !vis[i] && match(i)) {
+        vis[i] = 1; const j = i * 4; d[j] = fr; d[j + 1] = fg; d[j + 2] = fb; d[j + 3] = 255;
+        if (y > 0) { const m = !vis[i - W] && match(i - W); if (m && !up) { stack.push(x, y - 1); up = true; } else if (!m) up = false; }
+        if (y < H - 1) { const m = !vis[i + W] && match(i + W); if (m && !down) { stack.push(x, y + 1); down = true; } else if (!m) down = false; }
+        x++; i++;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  cv.addEventListener('pointerdown', (e) => {
+    if (st.locked || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch {}
+    pid = e.pointerId;
+    const p = pos(e);
+    if (st.tool === 'fill') { pushUndo(); floodFill(p.x, p.y, st.color); return; }
+    pushUndo(); drawing = true; start = p; lastPos = p;
+    if (st.tool === 'pen' || st.tool === 'eraser') { pts = [jit(p)]; dot(pts[0]); }
+    else base = ctx.getImageData(0, 0, W, H);
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!drawing || e.pointerId !== pid) return;
+    if (st.tool === 'pen' || st.tool === 'eraser') {
+      const evs = e.getCoalescedEvents && e.getCoalescedEvents().length ? e.getCoalescedEvents() : [e];
+      for (const ev of evs) strokeTo(jit(pos(ev)));
+    } else { lastPos = pos(e); ctx.putImageData(base, 0, 0); shape(start, lastPos); }
+  });
+  const end = (e) => {
+    if (!drawing || (e && e.pointerId !== pid)) return;
+    drawing = false;
+    if (st.tool === 'pen' || st.tool === 'eraser') finishStroke();
+    else if (base) { ctx.putImageData(base, 0, 0); shape(start, e && e.type === 'pointerup' ? pos(e) : lastPos); base = null; }
+  };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  function syncUI() {
+    $$('#tools [data-tool]').forEach((b) => { b.classList.toggle('on', b.dataset.tool === st.tool); });
+    $('[data-tool=eraser]').disabled = st.noUndo; $('#t-undo').disabled = st.noUndo; $('#t-clear').disabled = st.noUndo;
+    $('#palette').classList.toggle('locked', st.lockColor); $('#in-color').disabled = st.lockColor;
+    $$('#palette button').forEach((b) => b.classList.toggle('on', b.dataset.c === st.color));
+    $('#in-color').value = st.color;
+    const sz = $('#in-size'); sz.disabled = st.lockSize; sz.value = st.size;
+    const dotEl = $('#sizedot'); dotEl.style.width = dotEl.style.height = Math.max(3, st.size) + 'px'; dotEl.style.background = st.tool === 'eraser' ? '#ccc' : st.color;
+  }
+  function setTool(t) { if (t === 'eraser' && st.noUndo) return; st.tool = t; syncUI(); }
+  function setColor(c) { if (st.lockColor) return; st.color = c; if (st.tool === 'eraser') st.tool = 'pen'; syncUI(); }
+  function setSize(s) { if (st.lockSize) return; st.size = Math.max(2, Math.min(60, s)); syncUI(); }
+  function setConstraint(c) {
+    st.lockColor = st.lockSize = st.noUndo = st.jitter = false;
+    if (c) {
+      if (c.id === 'mono') { st.color = c.color; st.lockColor = true; }
+      if (c.id === 'fat') { st.size = 36; st.lockSize = true; }
+      if (c.id === 'tiny') { st.size = 3; st.lockSize = true; }
+      if (c.id === 'noundo') st.noUndo = true;
+      if (c.id === 'shaky') st.jitter = true;
+    }
+    syncUI();
+  }
+  // UI wiring
+  $$('#tools [data-tool]').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
+  $('#t-undo').addEventListener('click', doUndo);
+  $('#t-clear').addEventListener('click', () => { if (confirm('Apagar o desenho todo?')) clear(); });
+  $('#palette').replaceChildren(...COLORS.map((c) => h('button', { 'data-c': c, style: `background:${c}`, title: c, onclick: () => setColor(c) })));
+  $('#in-color').addEventListener('input', (e) => setColor(e.target.value));
+  $('#in-size').addEventListener('input', (e) => setSize(+e.target.value));
+  $('#in-fillshape').addEventListener('change', (e) => { st.fillShape = e.target.checked; });
+  document.addEventListener('keydown', (e) => {
+    if (!S || S.phase !== 'draw' || st.locked || e.target.matches('input,textarea,select')) return;
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); doUndo(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const map = { b: 'pen', e: 'eraser', g: 'fill', l: 'line', r: 'rect', o: 'ellipse' };
+    if (map[k]) setTool(map[k]); else if (k === '[') setSize(st.size - 4); else if (k === ']') setSize(st.size + 4);
+  });
+  return { reset, setConstraint, lock(v) { st.locked = v; cv.style.cursor = v ? 'not-allowed' : 'crosshair'; }, dataUrl: () => cv.toDataURL('image/png') };
+})();
+
+function badges(box, t) {
+  box.replaceChildren();
+  if (t && t.constraint) box.append(h('span', { class: 'badge', text: t.constraint.label }));
+  if (t && t.hint) box.append(h('span', { class: 'badge hint', text: '💡 ' + t.hint }));
+}
+
+function renderDraw() {
+  const t = S.task; if (!t) return;
+  setView('draw');
+  const key = 'draw:' + S.step;
+  if (viewKey !== key) {
+    viewKey = key; submitting = false; painter.reset(); painter.setConstraint(t.constraint); painter.lock(false);
+    $('#draw-step').textContent = `Etapa ${S.step + 1} de ${S.stepCount}`;
+    $('#draw-title').textContent = S.step === 0 ? '🎨 Desenhe a base de um meme' : '🎨 Desenhe a REAÇÃO a este meme';
+    $('#draw-sub').textContent = S.step === 0 ? 'Algo que dê para legendar: uma cara de espanto, uma cena aleatória, um bicho esquisito…' : 'Alguém vai legendar o que você desenhar.';
+    badges($('#draw-badges'), t);
+    const src = $('#draw-source'); src.hidden = !t.source;
+    if (t.source) $('#draw-source-meme').replaceChildren(memeWith(t.source));
+    beep(660, .15);
+  }
+  $('#draw-done').hidden = !t.submitted; painter.lock(t.submitted);
+  $('#draw-submit').disabled = t.submitted;
+  renderStatus($('#draw-status'));
+  setTimer(S.deadline, !t.submitted);
+}
+async function submitDraw(auto) {
+  if (!S || !S.task || S.task.submitted || submitting) return;
+  submitting = true;
+  try { await act('draw', { step: S.step, data: painter.dataUrl() }); painter.lock(true); }
+  catch (e) { if (!auto || !/já enviou|Tempo/.test(e.message)) toastErr(e); submitting = false; }
+}
+
+function renderCaption() {
+  const t = S.task; if (!t) return;
+  setView('caption');
+  const key = 'caption:' + S.step;
+  if (viewKey !== key) { viewKey = key; submitting = false; enterCaption(t); beep(660, .15); }
+  $('#cap-blocks').classList.toggle('locked', t.submitted);
+  $$('#cap-blocks .cap-block').forEach((b) => b.classList.toggle('locked', t.submitted));
+  $('#cap-actions').hidden = t.submitted; $('#cap-done').hidden = !t.submitted;
+  renderStatus($('#cap-status'));
+  setTimer(S.deadline, !t.submitted);
+}
+function enterCaption(t) {
+  const c = t.constraint, box = $('#cap-blocks');
+  $('#cap-step').textContent = `Etapa ${S.step + 1} de ${S.stepCount}`;
+  $('#cap-title').textContent = t.targets ? '✍️ Legende estes 2 memes' : '✍️ Legende este meme';
+  $('#cap-sub').textContent = t.targets ? 'Cada desenho vai receber legendas de pessoas diferentes. Capriche!' : 'Escreva o texto de cima e/ou de baixo. Seja criativo(a)!';
+  badges($('#cap-badges'), t);
+  const blocks = t.targets ? t.targets.map((x) => x.img) : [t.source ? t.source.img : null];
+  capState = { inputs: [] };
+  box.replaceChildren(...blocks.map((img, idx) => {
+    const meme = memeWith({ img });
+    const top = h('input', { placeholder: 'Texto de cima', maxlength: c && c.id === 'short' ? 20 : 70, disabled: !!(c && c.id === 'onlyBottom'), autocomplete: 'off' });
+    const bottom = h('input', { placeholder: 'Texto de baixo', maxlength: c && c.id === 'short' ? 20 : 70, disabled: !!(c && c.id === 'onlyTop'), autocomplete: 'off' });
+    const upd = () => {
+      if (c && c.id === 'oneword') { top.value = top.value.replace(/\s/g, ''); bottom.value = bottom.value.replace(/\s/g, ''); }
+      setMeme(meme, { img, top: top.value, bottom: bottom.value });
+    };
+    for (const i of [top, bottom]) {
+      i.addEventListener('input', upd);
+      i.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const all = capState.inputs.flatMap((x) => [x.top, x.bottom]).filter((x) => !x.disabled); const n = all.indexOf(i); if (n >= 0 && n < all.length - 1) all[n + 1].focus(); else submitCaption(); } });
+    }
+    capState.inputs.push({ top, bottom });
+    return h('div', { class: 'cap-block' }, t.targets ? h('div', { class: 'lbl', text: idx === 0 ? 'Meme 1' : 'Meme 2' }) : null, meme, top, bottom);
+  }));
+  const first = capState.inputs[0]; (first.top.disabled ? first.bottom : first.top).focus({ preventScroll: true });
+}
+async function submitCaption(auto) {
+  if (!S || !S.task || S.task.submitted || submitting || !capState) return;
+  const vals = capState.inputs.map((i) => ({ top: i.top.value, bottom: i.bottom.value }));
+  if (!auto && vals.every((v) => !v.top.trim() && !v.bottom.trim()) && !confirm('Enviar sem nenhuma legenda?')) return;
+  submitting = true;
+  try { await act('caption', S.task.targets ? { step: S.step, captions: vals } : { step: S.step, ...vals[0] }); }
+  catch (e) { if (!auto || !/já enviou|Tempo/.test(e.message)) toastErr(e); submitting = false; }
+}
+
+/* ---------- revelação ---------- */
+let lastRevealKey = '';
+function renderReveal() {
+  setView('reveal'); viewKey = 'reveal';
+  const r = S.reveal, u = r.unit, host = isHost();
+  const key = `${r.c}:${r.u}:${r.stage}`, changed = key !== lastRevealKey;
+  const holder = $('#rv-meme');
+  if (!holder.firstChild) holder.append(memeEl());
+  const memeNode = holder.firstChild;
+  const newUnit = changed && (!lastRevealKey || lastRevealKey.slice(0, -2) !== key.slice(0, -2));
+  if (newUnit) { $('img', memeNode).removeAttribute('src'); setText($('.top', memeNode), ''); setText($('.bottom', memeNode), ''); }
+  setMeme(memeNode, { img: u.draw.img, top: u.caption ? u.caption.top : '', bottom: u.caption ? u.caption.bottom : '' }, changed && r.stage === 1);
+  lastRevealKey = key;
+
+  $('#rv-prog').textContent = `Meme ${r.c + 1} de ${r.chainCount}` + (r.unitCount > 1 ? ` · Parte ${r.u + 1}/${r.unitCount}` : '');
+  $('#rv-title').textContent = r.unitCount > 1 ? (r.u === 0 ? `Tudo começou com ${nm(r.owner)}…` : '…e a corrente continuou:') : 'E o meme é de…';
+  $('#rv-bars').replaceChildren(...Array.from({ length: r.chainCount }, (_, i) => h('i', { class: i < r.c ? 'done' : i === r.c ? 'cur' : '' })));
+  const cred = $('#rv-credits');
+  cred.replaceChildren(
+    u.draw.missed ? h('span', null, '🫥 ', h('b', { text: nm(u.draw.author) }), ' ficou sem desenhar') : h('span', null, '🎨 Desenho de ', h('b', { text: nm(u.draw.author) })),
+    u.caption ? h('span', null, ' · ✍️ Legenda de ', h('b', { text: u.caption.missed ? nm(u.caption.author) + ' (não escreveu)' : nm(u.caption.author) })) : null
+  );
+  const lb = $('#rv-laugh');
+  lb.hidden = r.stage < 1; lb.classList.toggle('on', u.youLaughed); lb.disabled = u.own;
+  lb.firstChild.textContent = u.own ? '😎 Seu meme!' : (u.youLaughed ? '😂 Você riu!' : '😂 Engraçado!');
+  $('#rv-count').textContent = u.laughs ? `(${u.laughs})` : '';
+  $('#rv-laughers').replaceChildren(...u.laughers.map((id) => h('span', { title: nm(id), text: avOf(id) })));
+  const nx = $('#rv-next'); nx.hidden = !host;
+  nx.textContent = r.next === 'caption' ? '👀 Revelar legenda' : r.next === 'results' ? '🏆 Ver resultado' : '➡️ Próximo meme';
+  $('#rv-skip').hidden = !host;
+  $('#rv-wait').textContent = host ? '' : '⏳ O anfitrião controla o ritmo da revelação';
+}
+
+/* ---------- votação (duelo) ---------- */
+function renderVote() {
+  setView('vote'); viewKey = 'vote';
+  const v = S.vote, voting = v.status === 'voting';
+  setTimer(v.deadline, voting);
+  $('#vt-prog').textContent = `Duelo ${v.idx + 1} de ${v.total}`;
+  $('#vt-title').textContent = voting ? 'Qual legenda é melhor?' : (v.winner === 'tie' ? '🤝 Empate!' : `👑 Venceu a legenda ${v.winner}!`);
+  $('#vt-sub').textContent = voting
+    ? (v.youEligible ? (v.youVoted ? 'Voto registrado! Você pode trocar até o fim do tempo.' : 'Toque na legenda que mais te fez rir.') : '🤫 Você escreveu uma delas — só na torcida!')
+    : (v.drawAuthor ? `🎨 Desenho de ${nm(v.drawAuthor)}` : '');
+  $('#vt-grid').replaceChildren(...v.options.map((o) => {
+    const canVote = voting && v.youEligible;
+    const card = h('div', {
+      class: 'opt' + (canVote ? '' : ' static') + (v.youVoted === o.slot ? ' mine' : '') + (!voting && (v.winner === o.slot) ? ' win' : ''),
+      onclick: canVote ? () => act('vote', { choice: o.slot }).catch(toastErr) : null
+    },
+      memeWith({ img: v.img, top: o.top, bottom: o.bottom }),
+      voting
+        ? h('div', { class: 'who' }, v.youVoted === o.slot ? '✅ Seu voto' : (canVote ? '👆 Votar nesta' : ''))
+        : h('div', { class: 'who' }, h('div', { class: 'votebig', text: `${o.votes} voto${o.votes === 1 ? '' : 's'}` }), '✍️ ', h('b', { text: nm(o.author) })));
+    return card;
+  }));
+  renderStatus($('#vt-status'));
+  $('#vt-status').hidden = !voting;
+}
+
+/* ---------- resultados ---------- */
+function renderResults() {
+  setView('results'); viewKey = 'results';
+  const R = S.results, host = isHost();
+  const medals = ['🥇', '🥈', '🥉'];
+  const top = R.ranking.slice(0, 3);
+  const podOrder = [top[1], top[0], top[2]].map((p, i) => p && { p, rank: [2, 1, 3][i] }).filter(Boolean);
+  $('#podium').replaceChildren(...podOrder.map(({ p, rank }) => h('div', { class: 'pod p' + rank }, h('div', { class: 'av', text: avOf(p.id) }), h('b', { text: nm(p.id) }), h('div', { class: 'pts', text: p.score + ' pts' }), h('div', { class: 'bar', text: medals[rank - 1] }))));
+  $('#rank').replaceChildren(...R.ranking.slice(3).map((p, i) => h('div', null, h('span', { text: (i + 4) + 'º' }), h('span', { text: avOf(p.id) }), h('span', { text: nm(p.id) }), h('b', { text: p.score + ' pts' }))));
+  $('#res-actions').replaceChildren(
+    host ? h('button', { class: 'btn green', onclick: () => act('again').catch(toastErr) }, '🔁 Jogar de novo') : h('span', { class: 'muted', text: '⏳ O anfitrião pode iniciar outra rodada…' }),
+    h('button', { class: 'btn secondary', onclick: doLeave }, '🚪 Sair')
+  );
+  $('#gallery').replaceChildren(...R.memes.map((m, i) => h('div', { class: 'gitem' },
+    i < 3 && m.likes > 0 ? h('span', { class: 'medal', text: medals[i] }) : null,
+    memeWith(m),
+    h('div', { class: 'gmeta' }, h('span', null, '🎨 ', nm(m.drawer), ' · ✍️ ', nm(m.writer)), h('b', { text: `😂 ${m.likes}` })),
+    h('div', { style: 'margin-top:8px' }, h('button', { class: 'btn secondary small', onclick: () => downloadMeme(m) }, '⬇️ Baixar')))));
+}
+
+/* ---------- reações flutuantes ---------- */
+function floatReaction({ from, emoji }) {
+  const e = h('div', { class: 'fl', style: `left:${8 + Math.random() * 80}%` }, h('span', { text: emoji }), h('small', { text: nm(from) }));
+  $('#fx').append(e); setTimeout(() => e.remove(), 2700);
+}
+
+/* ---------- ações de UI ---------- */
+async function doLeave() { if (session) await act('leave').catch(() => {}); leaveLocal(); }
+function init() {
+  $('#in-name').value = LS.get('mim_name', '');
+  const av = $('#avatars');
+  av.replaceChildren(...AVATARS.map((a) => h('button', { class: a === myAvatar ? 'on' : '', text: a, onclick: (e) => { myAvatar = a; $$('#avatars button').forEach((b) => b.classList.toggle('on', b === e.currentTarget)); } })));
+  $('#btn-create').onclick = doCreate; $('#btn-join').onclick = doJoin;
+  $('#in-code').addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, ''); });
+  $('#in-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') doJoin(); });
+  $('#in-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') ($('#in-code').value.length === 4 ? doJoin() : doCreate()); });
+  $('#btn-leave').onclick = () => { if (confirm('Sair da sala?')) doLeave(); };
+  $('#btn-sound').textContent = sound ? '🔊' : '🔇';
+  $('#btn-sound').onclick = () => { sound = !sound; LS.set('mim_sound', sound); $('#btn-sound').textContent = sound ? '🔊' : '🔇'; beep(); };
+  const copyCode = async () => { if (S && await copyText(S.code)) toast('Código copiado: ' + S.code); };
+  $('#btn-room').onclick = copyCode; $('#lb-code').onclick = copyCode;
+  $('#lb-share').onclick = async () => {
+    const url = `${location.origin}${location.pathname}?sala=${S.code}`;
+    if (navigator.share) { try { await navigator.share({ title: 'Make It Meme', text: `Entra na minha sala! Código: ${S.code}`, url }); return; } catch {} }
+    if (await copyText(url)) toast('Link de convite copiado! 🔗');
+  };
+  $('#lb-start').onclick = () => act('start').catch(toastErr);
+  $('#set-draw').onchange = (e) => act('config', { drawTime: +e.target.value }).catch(toastErr);
+  $('#set-cap').onchange = (e) => act('config', { captionTime: +e.target.value }).catch(toastErr);
+  $('#set-hints').onchange = (e) => act('config', { hints: e.target.checked }).catch(toastErr);
+  $('#draw-submit').onclick = () => submitDraw(false);
+  $('#cap-submit').onclick = () => submitCaption(false);
+  $('#rv-next').onclick = () => act('next').catch(toastErr);
+  $('#rv-skip').onclick = () => { if (confirm('Pular o resto da revelação e ir para o resultado?')) act('skip').catch(toastErr); };
+  $('#rv-laugh').onclick = () => act('laugh').catch(toastErr);
+  $('#reactbar').replaceChildren(...REACTIONS.map((e) => h('button', { text: e, onclick: () => act('react', { emoji: e }).catch(() => {}) })));
+  window.addEventListener('beforeunload', (e) => { if (S && ['draw', 'caption'].includes(S.phase) && !(S.task && S.task.submitted)) { e.preventDefault(); e.returnValue = ''; } });
+
+  const q = new URLSearchParams(location.search).get('sala');
+  if (q) $('#in-code').value = q.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+  if (session) { $('#v-home').hidden = true; connect(); } else { setView('home'); if (q) $('#in-name').focus(); }
+}
+init();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "make-it-meme",
+  "version": "1.0.0",
+  "description": "Gartic Phone estilo meme: desenhe a base, legende o meme dos amigos. Online, com salas por código.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=16" },
+  "license": "MIT"
+}
